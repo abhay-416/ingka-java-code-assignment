@@ -22,7 +22,14 @@ public class LocationGateway implements LocationResolver {
 
   @Override
   public Location resolveByIdentifier(String identifier) {
-    // TODO implement this method
-    throw new UnsupportedOperationException("Unimplemented method 'resolveByIdentifier'");
+    if (identifier == null || identifier.isBlank()) {
+      return null;
+    }
+
+    return locations.stream()
+            .filter(l -> identifier.equals(l.identification))
+            .findFirst()
+            .orElse(null);
+
   }
 }
